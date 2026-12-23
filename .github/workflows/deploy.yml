@@ -26,35 +26,36 @@ jobs:
           - macos-latest
     runs-on: ${{matrix.runs-on}}
     steps:
-      - uses: luarocks/gh-actions-lua@v14
-        with:
-          luaVersion: "5.3"
-      - uses: lumen-oss/gh-actions-lux@v1
+      - uses: actions/checkout@v4
+      - name: Build
+        if: runner.os == 'Linux'
+        run: |
+          chmod a+w .
+          docker run --rm -v "$PWD:/work" -w /work \
+            "termux/termux-docker:$(uname -m)" scripts/deploy-android.sh
       - name: Install Dependencies
         if: runner.os == 'macOS'
         run: |
           brew install autoconf automake libtool
           echo "PKG_CONFIG_PATH=$(brew --prefix readline)/lib/pkgconfig:\
-          $PKG_CONFIG_PATH" >> "$GITHUB_ENV"
+            $PKG_CONFIG_PATH" >> "$GITHUB_ENV"
       - name: Install Dependencies
         if: runner.os == 'Linux'
         run: |
           sudo apt-get -y update
           sudo apt-get -y install libreadline-dev
           echo "HISTORY_LIBDIR=/usr/lib/$(uname -m)-linux-gnu" >> "$GITHUB_ENV"
+      - uses: luarocks/gh-actions-lua@v14
+        with:
+          luaVersion: "5.3"
+      - uses: lumen-oss/gh-actions-lux@v1
       # https://github.com/lumen-oss/lux/issues/2198
       - uses: luarocks/gh-actions-luarocks@v7
       - name: Pack
         run: |
-          luarocks install luahbtex
-          luarocks pack luahbtex
-          lx --lua-version=5.3 pack bibtex
-          lx --lua-version=5.3 pack makeindex
-          lx --lua-version=5.3 pack luaprompt
-          lx --lua-version=5.3 pack luafilesystem
-          lx --lua-version=5.3 pack lua-cjson
           rustup component add rust-src
-          lx --lua-version=5.3 pack minijinja-lua
+          luarocks install luahbtex
+          scripts/deploy-macos.sh
       - uses: actions/upload-artifact@v4
         with:
           name: artifact-${{ matrix.runs-on }}

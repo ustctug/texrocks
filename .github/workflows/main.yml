@@ -37,7 +37,7 @@ jobs:
           # 1. luahbtex -> texrocks
           # 2. texrocks -> luatex/lualatex/luatexinfo/initex
           dependencies: |
-            luahbtex == 1.27.11
+            luahbtex == 1.27.12
             argparse
             lua-cjson
             prompt-style >= 0.1.3
