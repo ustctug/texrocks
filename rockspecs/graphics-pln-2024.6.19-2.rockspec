@@ -1,6 +1,6 @@
 local git_ref = '2024/06/19'
 local modrev = git_ref:gsub('/0', '/'):gsub('/', '.')
-local specrev = "1"
+local specrev = "2"
 
 local repo_url = 'https://github.com/davidcarlisle/graphics-pln'
 
@@ -19,6 +19,8 @@ The bundle also contains a file picture.tex, which is a wrapper around the autop
   license = 'LPPL-1'
 }
 
+dependencies = { 'latex-graphics', 'psfrag' }
+
 source = {
   url = repo_url .. '/archive/' .. git_ref .. '.zip',
   dir = package .. '-' .. git_ref:gsub('/', '-'),
@@ -32,16 +34,14 @@ end
 
 build = {
   type = 'none',
-  build = {
-    install = {
-      conf = {
-        ['../tex/generic/graphics-pln/autopict.sty'] = 'autopict.sty',
-        ['../tex/plain/graphics-pln/color.tex'] = 'color.tex',
-        ['../tex/plain/graphics-pln/graphicx.tex'] = 'graphicx.tex',
-        ['../tex/plain/graphics-pln/miniltx.tex'] = 'miniltx.tex',
-        ['../tex/plain/graphics-pln/picture.tex'] = 'picture.tex',
-        ['../tex/plain/graphics-pln/psfrag.tex'] = 'psfrag.tex',
-      }
+  install = {
+    conf = {
+      ['../tex/generic/graphics-pln/autopict.sty'] = 'autopict.sty',
+      ['../tex/plain/graphics-pln/color.tex'] = 'color.tex',
+      ['../tex/plain/graphics-pln/graphicx.tex'] = 'graphicx.tex',
+      ['../tex/plain/graphics-pln/miniltx.tex'] = 'miniltx.tex',
+      ['../tex/plain/graphics-pln/picture.tex'] = 'picture.tex',
+      ['../tex/plain/graphics-pln/psfrag.tex'] = 'psfrag.tex',
     }
   }
 }

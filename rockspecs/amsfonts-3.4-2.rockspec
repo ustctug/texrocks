@@ -1,5 +1,5 @@
 local git_ref = '3.04'
-local modrev = git_ref:gsub('0+(%d)', '%1')
+local modrev = git_ref:gsub('0+(%d+)', '%1')
 local specrev = '2'
 
 rockspec_format = '3.0'

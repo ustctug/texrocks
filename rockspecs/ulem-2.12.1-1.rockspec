@@ -1,5 +1,5 @@
 local git_ref = '2.12a'
-local modrev = git_ref:gsub('[^0-9.]', ''):gsub('0+(%d)', '%1')
+local modrev = git_ref:gsub('[^0-9.]', ''):gsub('0+(%d+)', '%1')
 local __git_ref = git_ref.format('%d', git_ref:gsub('[0-9.]', ''):byte() - 0x60)
 modrev = modrev .. '.' .. __git_ref
 local specrev = '1'

@@ -1,6 +1,6 @@
 local git_ref = 'v3.01'
 local _git_ref = git_ref:gsub('v', '')
-local modrev = _git_ref:gsub('0+(%d)', '%1')
+local modrev = _git_ref:gsub('0+(%d+)', '%1')
 local specrev = '1'
 
 local repo_url = 'https://github.com/latex3/xcolor'

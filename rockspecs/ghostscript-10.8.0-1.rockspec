@@ -1,5 +1,5 @@
 local git_ref = "ghostpdl-10.08.0"
-local modrev = git_ref:gsub("^ghostpdl%-", ""):gsub('0+(%d)', '%1')
+local modrev = git_ref:gsub("^ghostpdl%-", ""):gsub('0+(%d+)', '%1')
 local specrev = '1'
 
 rockspec_format = '3.0'
