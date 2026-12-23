@@ -49,6 +49,8 @@ jobs:
         with:
           luaVersion: "5.3"
       - uses: lumen-oss/gh-actions-lux@v1
+        with:
+          version: 0.55.8
       # https://github.com/lumen-oss/lux/issues/2198
       - uses: luarocks/gh-actions-luarocks@v7
       - name: Pack
@@ -85,7 +87,7 @@ jobs:
         run: |
           sudo apt-get -y update
           sudo apt-get -y install libreadline-dev
-      - uses: ustctug/texrocks@main
+      - uses: ustctug/texrocks@dev
         env:
           HISTORY_LIBDIR: /usr/lib/x86_64-linux-gnu
           LUAROCKS_API_KEY: ${{ secrets.LUAROCKS_API_KEY }}
