@@ -82,25 +82,19 @@ jobs:
       - uses: luarocks/gh-actions-lua@v14
         with:
           luaVersion: "5.3"
+      # luarocks-admin make-manifest .
       - uses: luarocks/gh-actions-luarocks@v7
+      - uses: lumen-oss/gh-actions-lux@v1
       - name: Install Dependencies
         run: |
           sudo apt-get -y update
-          sudo apt-get -y install liblua5.3-dev libreadline-dev
-          # https://github.com/luarocks/luarocks/pull/1945
-          echo local_by_default = true >>\
-            ~/work/texrocks/texrocks/.luarocks/etc/luarocks/config-5.3.lua
-          for rock in ./*.linux-x86_64.rock; do
-            luarocks install "$rock"
-          done
+          sudo apt-get -y install libreadline-dev
       - uses: ustctug/texrocks@main
         env:
-          TEXMFDOTDIR: .;~/.luarocks/lib/luarocks/rocks-5.3//
-          CXXFLAGS: -I/home/runner/work/texrocks/texrocks/.lua/include
+          HISTORY_LIBDIR: /usr/lib/x86_64-linux-gnu
           LUAROCKS_API_KEY: ${{ secrets.LUAROCKS_API_KEY }}
         with:
           target: >
-            texdef
             luatex
             luatexinfo
             lualatex
@@ -111,6 +105,14 @@ jobs:
             cm-unicode
             fourier
             mpfonts
+            mflogo
+            eplain
+            setspace
+            textpos
+            warpcol
+            newfloat
+            fancyhdr
+            multind
             multirow
             ulem
             jknappen
@@ -120,6 +122,7 @@ jobs:
             changepage
             graphics-pln
             standalone
+            metalogo
             hologo
             luadraw
             beamerswitch
@@ -131,6 +134,8 @@ jobs:
             algorithms
             subfig
             cite
+            natbib
+            biblio
             sttools
             ieeetran
             preprint

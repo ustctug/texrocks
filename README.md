@@ -30,7 +30,8 @@
 
 [![luarocks](https://img.shields.io/luarocks/v/Freed-Wu/texrocks)](https://luarocks.org/modules/Freed-Wu/texrocks)
 
-A minimal (La)TeX distribution powered by lux/luarocks and luaTeX.
+A minimal (La)TeX distribution powered by [LuaTeX](https://www.luatex.org/) and
+[Lux](https://lumen-labs.org/).
 
 ## Tutorial
 

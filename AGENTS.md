@@ -37,8 +37,8 @@ Every sub project under `packages/` is an internal package.
 - `lx build`: build a sub project
 - `lx generate-rockspec`: generate rockspec
 - `luarocks upload *.rockspec`: upload a rockspec to luarocks.org.
-- `luarocks install *.rockspec`: Install a package
-- `luarocks pack XXX`: generate rock
+- `lx install-rockspec *.rockspec`: Install a package
+- `lx pack XXX`: generate rock
 - `scripts/upload.sh *.all.rock`: upload a rock to luarocks.org. need
   `$LUAROCKS_API_KEY` never emit it!
 
@@ -62,6 +62,14 @@ The core code is in `lua/XXX.lua`. If `run.command` is set in `lux.toml`,
 ### External Packages
 
 Every rockspec under `rockspecs/` is an external package.
+
+Prefer `source.url` from the upstream repository (such as GitHub or GitLab),
+including a release or version-tagged archive, over a CTAN mirror URL. If the
+upstream repository has no version tag or release, pin the source to an exact
+commit hash; do not use an unversioned branch such as `main` or `master`.
+Use a CTAN URL only when no suitable upstream repository source is available.
+
+Its version must respect semantic versioning. "1.002b" must be "1.2.2".
 When they have new version, it should be updated by:
 
 1. Rename the rockspec to `foo-X.Y.Z-1.rockspec`
@@ -86,6 +94,6 @@ should be a dependency in rockspec.
 
 Upload it like an internal project.
 
-## Commands
+### Website
 
 - `scripts/ldoc.sh`: build website in `_readthedocs/html/`.

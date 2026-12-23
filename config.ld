@@ -13,19 +13,20 @@ readme = {
   "_readthedocs/markdown",
   -- for build.lua
   [0] = [[
-TeXRocks is a minimal (La)TeX distribution powered by Luarocks/Lux and LuaTeX.
+TeXRocks is a minimal (La)TeX distribution powered by
+[LuaTeX](https://www.luatex.org/) and [Lux](https://lumen-labs.org/).
 
 It has the following features:
 
 - virtual environment: all TeX packages are installed to
-`.lux/5.3/XXXXX-package_name@version/`, like nodejs's `node_modules/` and
-python's `.venv/`. After development of PDF, You can delete it safely, and it
-will not affect your next development of PDF.
+  `.lux/5.3/XXXXX-package_name@version/`, like nodejs's `node_modules/` and
+  python's `.venv/`. After development of PDF, You can delete it safely, and it
+  will not affect your next development of PDF.
 - minimal: we only install required packages
 - package version control: when you declare `latex-base == "2025.06.01-1"`, it
-will install <https://luarocks.org/modules/freed-wu/latex-base/2025.06.01-1> not
-other versions! pin the version like nodejs's `package.json` and python's
-`requirements.txt`
+  will install <https://luarocks.org/modules/freed-wu/latex-base/2025.06.01-1> not
+  other versions! pin the version like nodejs's `package.json` and python's
+  `requirements.txt`
 - package installation in parallel: install many packages at the same time
 - a server to host compiled TeX packages: <https://ustctug.github.io/texrocks/>
 - use lua to develop TeX packages: <https://luarocks.org/m/texmf>
@@ -60,6 +61,10 @@ First coming?
 
 - [lshort-zh-cn](https://github.com/ustctug/lshort-zh-cn/tree/main/src): The Not
   So Short Introduction To LaTeX2ε (Chinese Edition)
+- [tex-impatient-cn](https://github.com/ustctug/tex-impatient-cn/tree/main): TeX
+  for the Impatient 中文版
+- [lnotes](https://github.com/ustctug/lnotes/tree/main/src): LaTeX Notes v2: An
+  introduction to TeX/LaTeX typesetting system
 - [sjtulib-latex-talk](https://github.com/ustctug/sjtulib-latex-talk/tree/main):
   How to use LaTeX to make a beamer
 
