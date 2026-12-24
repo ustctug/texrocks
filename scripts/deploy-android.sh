@@ -4,7 +4,7 @@ PREFIX="${PREFIX:-/data/data/com.termux/files/usr}"
 cd "$(dirname "$(dirname "$(readlink -f "$0")")")"
 
 apt-get -y update
-apt-get -y install lux-cli pkg-config lua53 readline clang \
+apt-get -y install pkg-config lua53 readline clang lux-cli jq \
   libandroid-complex-math \
   make texinfo bison flex \
   luarocks zip util-linux \
@@ -22,6 +22,6 @@ export LD_PRELOAD=/data/data/com.termux/files/usr/lib/libtermux-exec-ld-preload.
 
 # luarocks treat android as linux, so we cannot use build.platforms
 LDFLAGS=-landroid-complex-math luarocks --lua-version=5.3 build luahbtex
-bash scripts/deploy-macos.sh
+bash scripts/deploy-unix.sh
 # https://github.com/luarocks/luarocks/issues/1951
 rename linux android ./*.linux-*.rock

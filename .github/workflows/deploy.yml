@@ -55,7 +55,7 @@ jobs:
         run: |
           rustup component add rust-src
           luarocks install luahbtex
-          scripts/deploy-macos.sh
+          scripts/deploy-unix.sh
       - uses: actions/upload-artifact@v4
         with:
           name: artifact-${{ matrix.runs-on }}
@@ -80,8 +80,6 @@ jobs:
       - uses: luarocks/gh-actions-lua@v14
         with:
           luaVersion: "5.3"
-      # luarocks-admin make-manifest .
-      - uses: luarocks/gh-actions-luarocks@v7
       - uses: lumen-oss/gh-actions-lux@v1
       - name: Install Dependencies
         run: |

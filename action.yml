@@ -17,6 +17,11 @@ runs:
     - run: |
         ${{ github.action_path }}/scripts/deploy.sh ${{ inputs.target }}
       shell: bash
+    # luarocks-admin make-manifest .
+    - uses: luarocks/gh-actions-luarocks@v7
+    - run: |
+        ${{ github.action_path }}/scripts/deploy-website.sh
+      shell: bash
       env:
         LUA_VERSION: ${{ inputs.version }}
         SKIP: ${{ inputs.skip }}
