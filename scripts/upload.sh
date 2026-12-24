@@ -34,10 +34,16 @@ for i; do
   arch=${base##*.}
   # luahbtex-1.27.0-1.linux-x86_64 -> luahbtex-1.27.0-1
   rest=${base%.*}
-  # luahbtex-1.27.0-1 -> 1.27.0-1
-  ver=${rest#*-}
-  # luahbtex-1.27.0-1 -> luahbtex
-  pkg=${rest%%-*}
+  # luahbtex-1.27.0-1 -> 1
+  specrev=${rest##*-}
+  # luahbtex-1.27.0-1 -> luahbtex-1.27.0
+  pkgname=${rest%-$specrev}
+  # luahbtex-1.27.0 -> 1.27.0
+  modrev=${pkgname##*-}
+  # luahbtex-1.27.0 -> luahbtex
+  pkg=${pkgname%-$modrev}
+  # 1.27.0-1
+  ver="$modrev-$specrev"
 
   if [ -z "$pkg" ] || [ -z "$ver" ] || [ -z "$arch" ]; then
     echo "skip: cannot parse $bn" >&2
@@ -47,8 +53,11 @@ for i; do
   # luahbtex-1.27.0-1.linux-x86_64.rock -> luahbtex-1.27.0-1.rockspec
   file=${i%.*.rock}.rockspec
   if [ ! -e "$file" ]; then
-    echo "skip: rockspec not found: $file" >&2
-    continue
+    luarocks download --rockspec "$pkg" "$ver"
+    if [ ! -e "$file" ]; then
+      echo "skip: rockspec not found: $file" >&2
+      continue
+    fi
   fi
 
   if [ -n "$SKIP" ] && have_arch "$pkg" "$ver" "$arch"; then
