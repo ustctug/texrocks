@@ -1,6 +1,6 @@
 local git_ref = 'v3.29'
 local modrev = git_ref:gsub('v', '')
-local specrev = '1'
+local specrev = '2'
 
 local repo_url = 'https://github.com/latex3/luaotfload'
 

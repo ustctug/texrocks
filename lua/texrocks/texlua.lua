@@ -89,10 +89,13 @@ function M.setenvs()
     M.setenv("XDG_CONFIG_HOME", os.getenv "LOCALAPPDATA" or (os.getenv("HOME") .. "/.config"))
     M.setenv("XDG_DATA_HOME", os.getenv "LOCALAPPDATA" or (os.getenv "HOME") .. "/.local/share")
     M.setenv("XDG_CACHE_HOME", os.getenv "TEMP" or (os.getenv "HOME") .. "/.cache")
-    -- some tex packages like hyperref support config file such as hyperref.cfg
+    -- ~/.config/texmf/tex/latex/hyperref/hyperref.cfg
     M.setenv("TEXMFCONFIG", "$XDG_CONFIG_HOME/texmf")
     M.setenv("TEXMFHOME", "$XDG_DATA_HOME/texmf")
+    -- ~/.cache/texmf/luatexja/extra_fandolsong-regular.lua.gz
     M.setenv("TEXMFVAR", "$XDG_CACHE_HOME/texmf")
+    -- .lux/luatex-cache/generic/names
+    M.setenv("TEXMFCACHE", ".lux")
     -- project setting > config > data > cache
     -- create ./*.cnf to override
     os.setenv("TEXMF", "$TEXMFDOTDIR;$TEXMFCONFIG;$TEXMFHOME;$TEXMFVAR")

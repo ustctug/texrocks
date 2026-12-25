@@ -17,11 +17,24 @@ function M.parse(argv)
     return args
 end
 
+---update luaotfload-names.lua.gz
+function M.sync()
+    local p = io.popen [[luaotfload-tool --update]]
+    if p then
+        local text = p:read '*a'
+        p:close()
+        if text ~= '' then
+            print(text)
+        end
+    end
+end
+
 ---**entry for luatex**
 ---@param argv string[] `arg`
 function M.main(argv)
     texlua.setotherenv(M.get_program_name(argv))
     updmap.sync()
+    M.sync()
     local args = M.parse(argv)
     texrocks.exec(args)
 end
