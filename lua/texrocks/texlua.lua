@@ -89,6 +89,10 @@ function M.setenvs()
     M.setenv("TEXMFHOME", "$XDG_DATA_HOME/texmf")
     -- ~/.cache/texmf/luatexja/extra_fandolsong-regular.lua.gz
     M.setenv("TEXMFVAR", "$XDG_CACHE_HOME/texmf")
+    -- TEXMFCACHE cannot be written when openout_any=p
+    -- $PWD is necessary
+    -- .lux/luatex-cache/generic/names/luaotfload-names.lua.gz
+    M.setenv("TEXMFSYSVAR", "$PWD/.lux")
     -- project setting > config > data > cache
     -- create ./*.cnf to override
     os.setenv("TEXMF", "$TEXMFDOTDIR;$TEXMFCONFIG;$TEXMFHOME;$TEXMFVAR")
