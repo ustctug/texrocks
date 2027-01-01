@@ -42,26 +42,17 @@ function M.getenv(dirname, suffix, path)
     return table.concat(processed, ";")
 end
 
----@return string prefixes
+---@return string[] prefixes
 function M.get_prefixes()
-    if os.type ~= "unix" then
-        return ""
+    local prefixes = { "/usr" }
+    if os.getenv "PREFIX" ~= nil then
+        prefixes = { os.getenv "PREFIX" }
+    elseif os.name ~= "cygwin" then
+        table.insert(prefixes, "/usr/local")
+    elseif os.getenv "MINGW_PREFIX" ~= nil then
+        table.insert(prefixes, os.getenv "MINGW_PREFIX")
     end
-    local ret
-    if os.getenv "XDG_DATA_DIRS" ~= nil then
-        ret = os.getenv("XDG_DATA_DIRS"):gsub(":", ",")
-    else
-        local prefixes = { "/usr" }
-        if os.getenv "PREFIX" ~= nil then
-            prefixes = { os.getenv "PREFIX" }
-        elseif os.name ~= "cygwin" then
-            table.insert(prefixes, "/usr/local")
-        elseif os.getenv "MINGW_PREFIX" ~= nil then
-            table.insert(prefixes, os.getenv "MINGW_PREFIX")
-        end
-        ret = table.concat(prefixes, ",")
-    end
-    return "{" .. ret .. "}"
+    return prefixes
 end
 
 ---get OSFONTDIR for XeTeX
@@ -70,7 +61,11 @@ function M.get_osfontdir()
     if os.type == "windows" then
         osfontdir = "C:/Windows/System32/Fonts"
     elseif os.type == "unix" then
-        osfontdir = M.get_prefixes() .. "/share/fonts//"
+        if os.getenv "XDG_DATA_DIRS" ~= nil then
+            osfontdir = "{" .. os.getenv("XDG_DATA_DIRS"):gsub(":", ",") .. "}/fonts//"
+        else
+            osfontdir = "{" .. table.concat(M.get_prefixes(), ",") .. "}/share/fonts//"
+        end
     end
     if os.name == "macosx" then
         osfontdir = osfontdir .. ";{/System,}/Library/Fonts//"
@@ -153,7 +148,7 @@ function M.setenvs()
     os.setenv("OPENTYPEFONTS", "$TEXMFDOTDIR;" .. M.getenv("fonts/opentype") .. ";$OSFONTDIR")
     -- groff
     os.setenv("TRFONTS", "$TEXMFDOTDIR;" .. M.getenv("fonts/groff") .. ";" ..
-        M.get_prefixes() .. "/groff/{current/font,site-font}/devps")
+        "{" .. table.concat(M.get_prefixes(), ",") .. "}/share/groff/{current/font,site-font}/devps")
     -- others
     os.setenv("GFFONTS", "$TEXMFDOTDIR;" .. M.getenv("fonts/gf"))
     os.setenv("T42FONTS", "$TEXMFDOTDIR;" .. M.getenv("fonts/type42"))
